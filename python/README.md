@@ -8,5 +8,5 @@ To run the tests, execute the following commands in your terminal:
 
 ```bash
 pip install -r requirements.txt
-pytest
+pytest -v
 ```

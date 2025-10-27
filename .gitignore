@@ -4,6 +4,7 @@ typescript/node_modules/
 
 # PHP
 php/vendor/
+php/.phpunit.result.cache
 
 # Java
 java/target/

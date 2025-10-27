@@ -3,15 +3,15 @@
   packages = [
     # Ruby and Ruby on Rails
     pkgs.ruby
-    pkgs.bundle
+    pkgs.bundler
     pkgs.sqlite
     # JavaScript/TypeScript
     pkgs.nodejs_20
     # PHP
-    pkgs.php
-    pkgs.composer
+    pkgs.php82
+    pkgs.php82Packages.composer
     # Java
-    pkgs.jdk
+    pkgs.jdk17
     pkgs.maven
     # Python
     pkgs.python3
@@ -24,6 +24,11 @@
     pkgs.kotlin
     pkgs.gradle
   ];
+
+  # Set JAVA_HOME to ensure Kotlin can find a valid Java executable
+  env = {
+    JAVA_HOME = "${pkgs.jdk17}";
+  };
 
   idx = {
     # 2. Add VS Code extensions for all languages
@@ -65,16 +70,17 @@
         # Python
         python-pip-install = "pip install -r python/requirements.txt";
         # Kotlin (using Gradle)
-        kotlin-gradle-build = "cd kotlin && ./gradlew build";
-        # Swift
-        swift-build = "cd swift && swift build";
+        kotlin-gradle-test = "cd kotlin && ./gradlew test";
         # Go (assuming go.mod exists or will be created)
         go-mod-tidy = "mkdir -p go && cd go && go mod init example.com/m || go mod tidy";
+        # Swift
+        # swift-build = "cd swift && swift build";
       };
 
       # Keep the existing onStart for Ruby on Rails
       onStart = {
         run-tests = "cd ruby-on-rails && bundle exec rspec spec/models/order_spec.rb";
+        run-php-tests = "cd php && composer test";
       };
     };
 
@@ -83,9 +89,8 @@
       enable = true;
       previews = {
         web = {
-          command = ["sh" "-c" "cd ruby-on-rails && bundle exec rails server --port $PORT --binding=0.0.0.0"];
+          command = ["rails" "server" "-p" "$PORT" "-b" "0.0.0.0"];
           manager = "web";
-          label = "Rails App";
         };
       };
     };
