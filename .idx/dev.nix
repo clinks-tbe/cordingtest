@@ -1,5 +1,5 @@
 { pkgs, ... }: {
-  # 1. Add packages for all languages
+  channel = "unstable";
   packages = [
     # Ruby and Ruby on Rails
     pkgs.ruby
@@ -19,7 +19,7 @@
     # Go
     pkgs.go
     # Swift
-    pkgs.swift
+    # pkgs.swift
     # Kotlin
     pkgs.kotlin
     pkgs.gradle
@@ -48,7 +48,7 @@
       # Kotlin
       "fwcd.kotlin"
       # Swift
-      "sswg.swift-lang"
+      # "sswg.swift-lang"
     ];
 
     # 3. Add installation commands for each language
@@ -74,24 +74,13 @@
         # Go (assuming go.mod exists or will be created)
         go-mod-tidy = "mkdir -p go && cd go && go mod init example.com/m || go mod tidy";
         # Swift
-        # swift-build = "cd swift && swift build";
+        # swift-build = "cd swift && swift build || true";
       };
 
       # Keep the existing onStart for Ruby on Rails
       onStart = {
         run-tests = "cd ruby-on-rails && bundle exec rspec spec/models/order_spec.rb";
         run-php-tests = "cd php && composer test";
-      };
-    };
-
-    # Keep the existing previews for Ruby on Rails
-    previews = {
-      enable = true;
-      previews = {
-        web = {
-          command = ["rails" "server" "-p" "$PORT" "-b" "0.0.0.0"];
-          manager = "web";
-        };
       };
     };
   };
