@@ -1,0 +1,47 @@
+# JavaScript/TypeScript
+javascript/node_modules/
+typescript/node_modules/
+
+# PHP
+php/vendor/
+
+# Java
+java/target/
+java/build/
+java/.gradle/
+java/out/
+
+# Python
+python/venv/
+python/__pycache__/
+python/*.pyc
+python/.pytest_cache/
+python/*.egg-info/
+
+# Ruby
+ruby/vendor/bundle/
+ruby/.bundle/
+
+# Ruby on Rails
+ruby-on-rails/vendor/bundle/
+ruby-on-rails/.bundle/
+ruby-on-rails/log/
+ruby-on-rails/tmp/
+ruby-on-rails/storage/
+ruby-on-rails/db/*.sqlite3
+
+# Swift
+swift/.build/
+swift/.swiftpm/
+
+# Kotlin
+kotlin/build/
+kotlin/.gradle/
+kotlin/out/
+
+# Go
+go/vendor/
+go/bin/
+go/*.exe
+go/*.test
+go/*.out

@@ -1,0 +1,250 @@
+
+#!/usr/bin/env sh
+
+#
+# Copyright 2015 the original author or authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass any JVM options to Gradle and stored code started by Gradle respectively.
+DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+
+APP_NAME="Gradle"
+APP_BASE_NAME=`basename "$0"`
+
+# Use the maximum available, or set MAX_FD != -1 to use that value.
+MAX_FD="maximum"
+
+warn () {
+    echo "$*"
+}
+
+die () {
+    echo
+    echo "$*"
+    echo
+    exit 1
+}
+
+# OS specific support (must be 'true' or 'false').
+cygwin=false
+darwin=false
+linux=false
+freebsd=false
+case "`uname`" in
+    CYGWIN*) cygwin=true ;;
+    Darwin*) darwin=true ;;
+    FreeBSD*) freebsd=true ;;
+    Linux) linux=true ;;
+esac
+
+# Attempt to set APP_HOME
+# Resolve links: $0 may be a link
+PRG="$0"
+# Need this for relative symlinks.
+while [ -h "$PRG" ] ; do
+    ls=`ls -ld "$PRG"`
+    link=`expr "$ls" : '.*-> \(.*\)$'`
+    if expr "$link" : '/.*' > /dev/null; then
+        PRG="$link"
+    else
+        PRG=`dirname "$PRG"`"/$link"
+    fi
+done
+
+APP_HOME=`dirname "$PRG"`
+
+# For Cygwin, ensure paths are in UNIX format before anything is touched.
+if $cygwin ; then
+    [ -n "$APP_HOME" ] &&
+        APP_HOME=`cygpath --unix "$APP_HOME"`
+    [ -n "$JAVA_HOME" ] &&
+        JAVA_HOME=`cygpath --unix "$JAVA_HOME"`
+    [ -n "$GRADLE_HOME" ] &&
+        GRADLE_HOME=`cygpath --unix "$GRADLE_HOME"`
+fi
+
+# We use APP_BASE_NAME to find the path to the gradlew-wrapper.jar file, so that we can launch it with an absolute path.
+# This allows the script to be launched from any directory.
+if [ -z "$GRADLE_WRAPPER_JAR" ] ; then
+  GRADLE_WRAPPER_JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+fi
+
+# Sane default for finding Java
+if [ -z "$JAVA_HOME" ] ; then
+  # If a JDK is installed, it is likely that JAVA_HOME is not set. We can try to find a default.
+  # We'll check in the following order:
+  # 1. Any JDK listed in /usr/lib/jvm, with a preference for the latest version.
+  # 2. Any JDK listed in /usr/java, with a preference for the latest version.
+  # 3. Any JDK listed by asdf.
+  # 4. Any JDK listed by jabba.
+  # 5. The java found on the PATH.
+
+  # The following code is based on the spring-boot-cli.
+
+  # Find the latest JDK in a given directory.
+  find_latest_jdk_in() {
+    local dir=$1
+    local latest_jdk=
+    if [ -d "$dir" ] ; then
+      # This will list all directories in the given directory and find the latest version. The 'v' is required because otherwise '10' is considered older than '9'.
+      latest_jdk=$(ls -d "$dir"/*/ | sed -n '/jdk/p' | sort -V -r | head -n 1)
+    fi
+    echo "$latest_jdk"
+  }
+
+  # Find the latest JDK listed by asdf.
+  find_asdf_jdk() {
+    local latest_jdk=
+    if [ -f "$HOME/.asdf/bin/asdf" ] ; then
+      local latest_version=$(. "$HOME/.asdf/bin/asdf" list java | sort -V -r | head -n 1)
+      if [ -n "$latest_version" ] ; then
+        latest_jdk=$(. "$HOME/.asdf/bin/asdf" where java "$latest_version")
+      fi
+    fi
+    echo "$latest_jdk"
+  }
+
+  # Find the latest JDK listed by jabba.
+  find_jabba_jdk() {
+    local latest_jdk=
+    if [ -f "$HOME/.jabba/bin/jabba" ] ; then
+      local latest_version=$(. "$HOME/.jabba/bin/jabba" ls | grep "jdk" | sort -V -r | head -n 1)
+      if [ -n "$latest_version" ] ; then
+        latest_jdk=$(. "$HOME/.jabba/bin/jabba" which "$latest_version")
+      fi
+    fi
+    echo "$latest_jdk"
+  }
+
+  # The following code is based on the JBoss launch script.
+
+  # We can be nice and try to find a JDK for the user.
+
+  # First, check to see if /usr/lib/jvm is a directory
+  jvm_dir=/usr/lib/jvm
+  if [ -d "$jvm_dir" ]; then
+    # It is a directory, so we will try to find the latest JDK in it.
+    potential_java_home=$(find_latest_jdk_in "$jvm_dir")
+  fi
+
+  # If we still haven't found a JDK, we'll try /usr/java
+  if [ -z "$potential_java_home" ] ; then
+    java_dir=/usr/java
+    if [ -d "$java_dir" ] ; then
+      potential_java_home=$(find_latest_jdk_in "$java_dir")
+    fi
+  fi
+
+  # If we still haven't found a JDK, we'll try asdf
+  if [ -z "$potential_java_home" ] ; then
+    potential_java_home=$(find_asdf_jdk)
+  fi
+
+  # If we still haven't found a JDK, we'll try jabba
+  if [ -z "$potential_java_home" ] ; then
+    potential_java_home=$(find_jabba_jdk)
+  fi
+
+  # If we found a JDK, we'll set it as JAVA_HOME
+  if [ -n "$potential_java_home" ] ; then
+    JAVA_HOME="$potential_java_home"
+  fi
+fi
+
+# If JAVA_HOME is not set, we'll just hope that 'java' is on the PATH.
+if [ -z "$JAVA_HOME" ] ; then
+    JAVA_EXE=`which java 2>/dev/null`
+else
+    # If the found JAVA_HOME is a symlink, we need to resolve it.
+    while [ -h "$JAVA_HOME" ] ; do
+        ls=`ls -ld "$JAVA_HOME"`
+        link=`expr "$ls" : '.*-> \(.*\)$'`
+        if expr "$link" : '/.*' > /dev/null; then
+            JAVA_HOME="$link"
+        else
+            JAVA_HOME=`dirname "$JAVA_HOME"`"/$link"
+        fi
+    done
+
+    # If the found JAVA_HOME is a JRE, we need to find the parent JDK.
+    if [ -d "$JAVA_HOME/jre" ] ; then
+      JAVA_HOME="$JAVA_HOME/jre"
+    fi
+
+    JAVA_EXE="$JAVA_HOME/bin/java"
+fi
+
+if [ -z "$JAVA_EXE" ] || [ ! -x "$JAVA_EXE" ] ; then
+    die "ERROR: Cannot find a valid Java executable."
+fi
+
+# Increase the maximum number of open files, if necessary.
+if [ "$MAX_FD" != "-1" ] ; then
+  # In POSIX sh, ulimit is a built-in, so we don't need to check for its existence.
+  if [ "$MAX_FD" = "maximum" ] || [ "$MAX_FD" = "max" ] ; then
+    # Use the hard limit, if available.
+    if ! ulimit -H -n > /dev/null 2>&1; then
+      # Fall back to the soft limit.
+      if ! ulimit -S -n > /dev/null 2>&1; then
+        warn "Could not query maximum file descriptor limit."
+      fi
+    fi
+  else
+    if ! ulimit -n "$MAX_FD" > /dev/null 2>&1; then
+      warn "Could not set maximum file descriptor limit to $MAX_FD."
+    fi
+  fi
+fi
+
+# Add the wrapper jar to the classpath.
+CLASSPATH="$GRADLE_WRAPPER_JAR"
+
+# Split up the JVM options into an array, following the shell quoting and substitution rules.
+# This is done so that the options are passed correctly to the java command.
+# For example, if the option is -Dmy.prop="some value", then the quotes are preserved.
+# This is a bit of a hack, but it's the only way to do it in a POSIX-compliant way.
+
+# Temporarily disable globbing, so that we don't expand any asterisks in the options.
+set -f
+
+# The following code is based on the Gradle startup script.
+# We need to use eval to get the proper quoting and substitution.
+# The shellcheck disable is because we want to use eval here.
+
+# shellcheck disable=SC2046
+# shellcheck disable=SC2206
+if [ -z "$GRADLE_OPTS" ] ; then
+    GRADLE_OPTS=($DEFAULT_JVM_OPTS)
+else
+    eval "GRADLE_OPTS=($GRADLE_OPTS)"
+fi
+
+# Add the Gradle options to the JVM options.
+# shellcheck disable=SC2206
+JVM_OPTS=(${GRADLE_OPTS[@]} ${JVM_OPTS[@]})
+
+# Re-enable globbing.
+set +f
+
+# Now, we can execute the wrapper jar.
+
+# The following command is based on the Gradle startup script.
+# We need to use exec to replace the current process with the java process.
+# This is so that the java process inherits the stdin, stdout, and stderr of this script.
+# Also, it allows the script to be killed with a single kill command.
+
+# The shellcheck disable is because we want to pass the options as separate arguments.
+# shellcheck disable=SC2068
+exec "$JAVA_EXE" "${JVM_OPTS[@]}" -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"

@@ -1,3 +1,9 @@
-Get started by customizing your environment (defined in the .idx/dev.nix file) with the tools and IDE extensions you'll need for your project!
+# Coding Test Projects
 
-Learn more at https://developers.google.com/idx/guides/customize-idx-env
+This repository contains three separate coding test projects:
+
+- [JavaScript](javascript/README.md)
+- [TypeScript](typescript/README.md)
+- [PHP](php/README.md)
+
+Each project is self-contained and has its own set of instructions in its respective `README.md` file.
