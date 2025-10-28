@@ -1,15 +1,16 @@
-# Score Calculator
+# Java コーディングテスト
 
-This project contains a Java class `ScoreCalculator` that calculates a quality score for articles.
+このディレクトリは、コーディングテスト用の Java プロジェクトを含んでいます。
 
-## How to build and run tests
+## テストの実行
 
-1. **Build the project:**
-   ```bash
-   mvn clean install
+テストを実行するには、次のコマンドを使用してください:
+
+1. このディレクトリに移動します:
+   ```sh
+   cd java
    ```
-
-2. **Run the tests:**
-   ```bash
+2. テスト実行
+   ```sh
    mvn test
    ```

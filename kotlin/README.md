@@ -1,11 +1,17 @@
-# Kotlin Checkout Calculator
+# Kotlin コーディングテスト
 
-This project contains a Kotlin class `CheckoutCalculator` for calculating the final cost of digital products.
+このディレクトリは、コーディングテスト用の Kotlin プロジェクトを含んでいます。
 
-## Running Tests
+## テストの実行
 
-To run the tests, execute the following command in your terminal:
+テストを実行するには、次のコマンドを使用してください:
 
-```bash
-./gradlew test
-```
+1. このディレクトリに移動します:
+   ```sh
+   cd kotlin
+   ```
+2. テスト実行
+   ```sh
+   ./gradlew test
+   ```
+

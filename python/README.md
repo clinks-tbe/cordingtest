@@ -1,12 +1,17 @@
-# Python Subscription Fee Calculator
+# Python コーディングテスト
 
-This project contains a Python function to calculate subscription fees based on different plans and options.
+このディレクトリは、コーディングテスト用の Python プロジェクトを含んでいます。
 
-## Running the Tests
+## テストの実行
 
-To run the tests, execute the following commands in your terminal:
+テストを実行するには、次のコマンドを使用してください:
 
-```bash
-pip install -r requirements.txt
-pytest -v
-```
+1. このディレクトリに移動します:
+   ```sh
+   cd python
+   ```
+2. テスト実行
+   ```sh
+   pytest -v
+   ```
+

@@ -1,15 +1,17 @@
-# TypeScript Test Example
+# TypeScript コーディングテスト
 
-This project contains a TypeScript function `calculateShippingFee` with corresponding tests.
+このディレクトリは、コーディングテスト用の TypeScript プロジェクトを含んでいます。
 
-## How to run tests
+## テストの実行
 
-1. Install dependencies:
+テストを実行するには、次のコマンドを使用してください:
+
+1. このディレクトリに移動します:
+   ```sh
+   cd typescript
    ```
-   npm install
-   ```
-
-2. Run tests:
-   ```
+2. テスト実行
+   ```sh
    npm test
    ```
+

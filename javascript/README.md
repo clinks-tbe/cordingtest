@@ -1,23 +1,28 @@
-# JavaScript Coding Test
+# JavaScript コーディングテスト
 
-This directory contains a JavaScript project for a coding test.
+このディレクトリは、コーディングテスト用の JavaScript プロジェクトを含んでいます。
 
-## Setup
+## セットアップ
 
-1. Navigate to this directory:
+1. このディレクトリに移動します:
    ```sh
    cd javascript
    ```
 
-2. Install dependencies:
+2. 依存関係をインストールします:
    ```sh
    npm install
    ```
 
-## Running Tests
+## テストの実行
 
-To run the tests, use the following command:
+テストを実行するには、次のコマンドを使用してください:
 
-```sh
-npm test
-```
+1. このディレクトリに移動します:
+   ```sh
+   cd javascript
+   ```
+2. テスト実行
+   ```sh
+   npm test
+   ```

@@ -1,11 +1,17 @@
-# Purchase Calculator
+# Swift コーディングテスト
 
-This project contains a Swift function `calculatePurchaseTotal` to calculate the final purchase price based on item price, user tier, and first-time purchase status.
+このディレクトリは、コーディングテスト用の Swift プロジェクトを含んでいます。
 
-## Setup and Running Tests
+## テストの実行
 
-The project is set up as a Swift Package. To run the tests, use the following command:
+テストを実行するには、次のコマンドを使用してください:
 
-```bash
-swift test
-```
+1. このディレクトリに移動します:
+   ```sh
+   cd swift
+   ```
+2. テスト実行
+   ```sh
+   swift test
+   ```
+

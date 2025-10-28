@@ -1,20 +1,17 @@
-# Delivery Fee Calculator
+# Ruby コーディングテスト
 
-This project contains a Ruby class `DeliveryFeeCalculator` to calculate delivery fees based on distance, order total, and peak hours.
+このディレクトリは、コーディングテスト用の Ruby プロジェクトを含んでいます。
 
-## Setup
+## テストの実行
 
-To run the tests, you need to install the dependencies using Bundler:
+テストを実行するには、次のコマンドを使用してください:
 
-```bash
-cd ruby
-bundle install
-```
+1. このディレクトリに移動します:
+   ```sh
+   cd ruby
+   ```
+2. テスト実行
+   ```sh
+   bundle exec rspec
+   ```
 
-## Running Tests
-
-Once the dependencies are installed, you can run the RSpec tests:
-
-```bash
-bundle exec rspec
-```

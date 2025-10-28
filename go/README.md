@@ -1,17 +1,16 @@
-# Go Server Cost Calculator
+# Go コーディングテスト
 
-This project contains a Go function to calculate server costs and includes a comprehensive test suite.
+このディレクトリは、コーディングテスト用の Go プロジェクトを含んでいます。
 
-## Running Tests
+## テストの実行
 
-To run the tests, use the following command:
+テストを実行するには、次のコマンドを使用してください:
 
-```bash
-go test
-```
-
-To run the tests with verbose output, use:
-
-```bash
-go test -v
-```
+1. このディレクトリに移動します:
+   ```sh
+   cd go
+   ```
+2. テスト実行
+   ```sh
+   go test
+   ```

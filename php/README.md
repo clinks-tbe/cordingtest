@@ -1,23 +1,16 @@
-# PHP Point Calculator
+# PHP コーディングテスト
 
-This project is a simple PHP command-line application that calculates points based on a given score and other factors.
+このディレクトリは、コーディングテスト用の PHP プロジェクトを含んでいます。
 
-## Setup
+## テストの実行
 
-1. **Install dependencies:**
+テストを実行するには、次のコマンドを使用してください:
 
-   ```bash
-   composer install
+1. このディレクトリに移動します:
+   ```sh
+   cd php
    ```
-
-2. **Run tests:**
-
-   ```bash
+2. テスト実行
+   ```sh
    composer test
-   ```
-
-   To run tests with more detailed output:
-
-   ```bash
-   composer test:verbose
    ```
