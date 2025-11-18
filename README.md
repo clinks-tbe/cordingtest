@@ -20,5 +20,5 @@
 | Ruby | [ruby/lib/delivery_fee_calculator.rb](ruby/lib/delivery_fee_calculator.rb) | [ruby/README.md](ruby/README.md)  | [ruby/spec/delivery_fee_calculator_spec.rb](ruby/spec/delivery_fee_calculator_spec.rb) |
 | Ruby on Rails | [ruby-on-rails/app/models/order.rb](ruby-on-rails/app/models/order.rb) | [ruby-on-rails/README.md](ruby-on-rails/README.md)  | [ruby-on-rails/spec/models/order_spec.rb](ruby-on-rails/spec/models/order_spec.rb) |
 | Go | [go/main.go](go/main.go) | [go/README.md](go/README.md)  | [go/main_test.go](go/main_test.go) |
-| Swift | [swift/Sources/PurchaseCalculator/PurchaseCalculator.swift](swift/Sources/PurchaseCalculator/PurchaseCalculator.swift)  | [swift/README.md](swift/README.md) | [swift/Tests/PurchaseCalculatorTests/PurchaseCalculatorTests.swift](swift/Tests/PurchaseCalculatorTests/PurchaseCalculatorTests.swift) |
+| Swift | [swift/calculatePurchaseTotal.swift](swift/calculatePurchaseTotal.swift)  | [swift/README.md](swift/README.md) | [swift/test_swift_output.py](swift/test_swift_output.py) |
 | Kotlin | [kotlin/src/main/kotlin/CheckoutCalculator.kt](kotlin/src/main/kotlin/CheckoutCalculator.kt)  | [kotlin/README.md](kotlin/README.md) | [kotlin/src/test/kotlin/CheckoutCalculatorTest.kt](kotlin/src/test/kotlin/CheckoutCalculatorTest.kt) |
