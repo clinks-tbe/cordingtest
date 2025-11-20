@@ -70,7 +70,7 @@
         # Python
         python-pip-install = "pip install -r python/requirements.txt";
         # Kotlin (using Gradle)
-        kotlin-gradle-test = "cd kotlin && ./gradlew test";
+        kotlin-gradle-test = "export JAVA_HOME=${pkgs.jdk17}; export PATH=${pkgs.jdk17}/bin:$PATH; cd kotlin && ./gradlew test";
         # Go (assuming go.mod exists or will be created)
         go-mod-tidy = "mkdir -p go && cd go && go mod init example.com/m || go mod tidy";
         # Swift
